@@ -1,0 +1,198 @@
+:root {
+  --ink: #f3e6cf;
+  --gold: #d8a657;
+  --wood: #2b1d12;
+  --wood-2: #1a110a;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body {
+  height: 100%;
+  background: radial-gradient(circle at 50% 30%, #241710, #0c0805 70%);
+  color: var(--ink);
+  font-family: "Trebuchet MS", "Segoe UI", system-ui, sans-serif;
+  overflow: hidden;
+}
+
+#game {
+  position: relative;
+  width: 100vmin;
+  height: 100vmin;
+  margin: auto;
+  display: grid;
+  place-items: center;
+}
+
+#canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+  border-radius: 10px;
+  box-shadow: 0 0 0 4px var(--wood-2), 0 18px 50px rgba(0,0,0,.7);
+  background: #160e08;
+}
+
+/* ---------- HUD ---------- */
+#hud {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  padding: 2.2vmin;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 1.2vmin;
+}
+.hud-pill {
+  background: rgba(20, 12, 6, .82);
+  border: 1px solid rgba(216,166,87,.45);
+  color: var(--ink);
+  padding: .8vmin 1.6vmin;
+  border-radius: 999px;
+  font-size: 2.1vmin;
+  font-weight: 600;
+  letter-spacing: .3px;
+  backdrop-filter: blur(2px);
+}
+.hud-pill span { color: var(--gold); }
+.hud-hint {
+  margin-left: auto;
+  align-self: flex-start;
+  background: rgba(20, 12, 6, .7);
+  border: 1px solid rgba(216,166,87,.25);
+  padding: .7vmin 1.4vmin;
+  border-radius: 999px;
+  font-size: 1.55vmin;
+  opacity: .85;
+}
+
+/* ---------- Screens ---------- */
+.screen {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2.2vmin;
+  text-align: center;
+  padding: 6vmin;
+  background:
+    radial-gradient(circle at 50% 40%, rgba(40,26,15,.55), rgba(8,5,3,.93) 75%);
+  border-radius: 10px;
+  z-index: 5;
+}
+
+.screen h1 {
+  font-size: 7vmin;
+  letter-spacing: 1px;
+  color: var(--gold);
+  text-shadow: 0 3px 0 #000, 0 0 26px rgba(216,166,87,.5);
+}
+.subtitle {
+  max-width: 70%;
+  font-size: 2.3vmin;
+  line-height: 1.5;
+  opacity: .9;
+}
+.pick-hint {
+  font-size: 2vmin;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  opacity: .65;
+}
+
+.cards { display: flex; gap: 4vmin; margin-top: 1vmin; }
+.card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.2vmin;
+  width: 26vmin;
+  padding: 2.4vmin 1.6vmin;
+  background: linear-gradient(180deg, #2c1d11, #190f07);
+  border: 2px solid rgba(216,166,87,.35);
+  border-radius: 14px;
+  color: var(--ink);
+  font-size: 2.6vmin;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform .12s ease, border-color .12s ease, box-shadow .12s ease;
+}
+.card img {
+  width: 16vmin;
+  height: 16vmin;
+  object-fit: contain;
+  image-rendering: pixelated;
+  filter: drop-shadow(0 6px 8px rgba(0,0,0,.6));
+}
+.card:hover, .card:focus-visible {
+  transform: translateY(-6px);
+  border-color: var(--gold);
+  box-shadow: 0 14px 30px rgba(0,0,0,.55), 0 0 22px rgba(216,166,87,.35);
+  outline: none;
+}
+
+.btn {
+  background: linear-gradient(180deg, var(--gold), #b9822f);
+  color: #2a1a09;
+  border: none;
+  padding: 1.6vmin 3.4vmin;
+  font-size: 2.6vmin;
+  font-weight: 800;
+  border-radius: 999px;
+  cursor: pointer;
+  box-shadow: 0 8px 0 #6f4d18, 0 12px 24px rgba(0,0,0,.5);
+  transition: transform .08s ease, box-shadow .08s ease;
+}
+.btn:active { transform: translateY(5px); box-shadow: 0 3px 0 #6f4d18; }
+
+/* ---------- Ending book + map ---------- */
+#book {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2.4vmin;
+  padding: 3.4vmin 3.4vmin 3vmin;
+  background: linear-gradient(180deg, #efe1bd, #e3d2a6);
+  border: 0.7vmin solid #5a3f22;
+  border-radius: 6px;
+  box-shadow: 0 18px 50px rgba(0,0,0,.6), inset 0 0 0 0.4vmin #c9b483;
+}
+.book-note {
+  font-family: "Snell Roundhand", "Segoe Script", "Brush Script MT", cursive;
+  font-size: 6vmin;
+  color: #4a341c;
+  text-shadow: 0 1px 0 rgba(255,255,255,.4);
+}
+#mapImg {
+  width: 56vmin;
+  max-width: 80vw;
+  image-rendering: pixelated;
+  border-radius: 3px;
+  box-shadow: 0 6px 16px rgba(0,0,0,.4);
+}
+
+/* ---------- Collision editor ---------- */
+#editor {
+  position: absolute;
+  left: 1.5vmin;
+  bottom: 1.5vmin;
+  z-index: 6;
+  background: rgba(12, 8, 4, .9);
+  border: 1px solid rgba(216,166,87,.5);
+  border-radius: 10px;
+  padding: 1.4vmin 1.8vmin;
+  font-size: 1.7vmin;
+  line-height: 1.7;
+  color: var(--ink);
+  pointer-events: none;
+}
+#editor strong { color: var(--gold); display: block; margin-bottom: .4vmin; }
+#editStatus { color: #8fd98f; margin-top: .4vmin; min-height: 1.7vmin; }
+#canvas.editing { cursor: crosshair; }
+
+.hidden { display: none !important; }
